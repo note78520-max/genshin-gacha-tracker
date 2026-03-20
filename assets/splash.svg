@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1284 2778" width="1284" height="2778">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0e1524"/>
+      <stop offset="100%" stop-color="#080c18"/>
+    </linearGradient>
+    <linearGradient id="gem1" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#e8c97a"/>
+      <stop offset="50%" stop-color="#c8a84b"/>
+      <stop offset="100%" stop-color="#7a6530"/>
+    </linearGradient>
+    <linearGradient id="gem2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6d9de8"/>
+      <stop offset="100%" stop-color="#3a6fb5"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="20" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1284" height="2778" fill="url(#bg)"/>
+
+  <!-- Star field -->
+  <g opacity="0.5">
+    <circle cx="150" cy="300" r="2.5" fill="#c8a84b"/>
+    <circle cx="1100" cy="200" r="2" fill="#ffffff"/>
+    <circle cx="900" cy="500" r="2.5" fill="#c8a84b"/>
+    <circle cx="200" cy="900" r="2" fill="#ffffff"/>
+    <circle cx="1150" cy="1200" r="2" fill="#c8a84b"/>
+    <circle cx="100" cy="1800" r="2" fill="#ffffff"/>
+    <circle cx="1050" cy="2200" r="2.5" fill="#c8a84b"/>
+    <circle cx="300" cy="2500" r="2" fill="#ffffff"/>
+    <circle cx="700" cy="2600" r="2" fill="#c8a84b"/>
+  </g>
+
+  <!-- Center gem -->
+  <g filter="url(#glow)" transform="translate(642, 1200)">
+    <polygon points="0,-220 165,-100 165,100 0,200 -165,100 -165,-100"
+      fill="url(#gem1)" opacity="0.95"/>
+    <polygon points="0,200 165,100 230,0 165,-100 0,-220 -165,-100 -230,0 -165,100"
+      fill="url(#gem2)" opacity="0.85"/>
+    <polygon points="0,-180 140,-80 140,80 0,160 -140,80 -140,-80"
+      fill="none" stroke="rgba(232,201,122,0.4)" stroke-width="2"/>
+    <polygon points="0,160 140,80 200,0 140,-80 0,-180 -140,-80 -200,0 -140,80"
+      fill="none" stroke="rgba(109,157,232,0.3)" stroke-width="2"/>
+    <polygon points="0,-180 140,-80 0,-30" fill="rgba(255,255,255,0.15)"/>
+    <ellipse cx="-30" cy="-110" rx="28" ry="42" fill="rgba(255,255,255,0.18)" transform="rotate(-15,-30,-110)"/>
+    <polygon points="0,200 -140,80 0,240 140,80" fill="rgba(109,157,232,0.7)"/>
+    <circle cx="220" cy="-150" r="6" fill="#e8c97a" opacity="0.8"/>
+    <circle cx="250" cy="-50" r="4" fill="#c8a84b" opacity="0.6"/>
+    <circle cx="-220" cy="80" r="5" fill="#6d9de8" opacity="0.6"/>
+  </g>
+
+  <!-- Decorative rings -->
+  <circle cx="642" cy="1220" r="280" fill="none" stroke="rgba(200,168,75,0.08)" stroke-width="2"/>
+  <circle cx="642" cy="1220" r="340" fill="none" stroke="rgba(200,168,75,0.05)" stroke-width="1"/>
+
+  <!-- App title -->
+  <text x="642" y="1600" text-anchor="middle" font-family="'Hiragino Mincho ProN', 'Yu Mincho', serif"
+    font-size="52" fill="#e8c97a" letter-spacing="4">原神 ガチャ禁トラッカー</text>
+
+  <!-- Subtitle dots -->
+  <text x="642" y="1670" text-anchor="middle" font-family="sans-serif"
+    font-size="28" fill="#c8a84b" letter-spacing="8" opacity="0.6">✦ ✦ ✦</text>
+</svg>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>スクリーンショットプレビュー</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1a1a2e;color:#fff;font-family:'Noto Sans JP',sans-serif;padding:20px;}
+h1{text-align:center;color:#e8c97a;font-family:'Noto Serif JP',serif;font-size:18px;margin-bottom:20px;letter-spacing:2px;}
+.grid{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;}
+.frame{width:320px;border-radius:24px;overflow:hidden;background:#080c18;border:2px solid rgba(200,168,75,0.3);box-shadow:0 20px 60px rgba(0,0,0,0.6);}
+.frame-top{background:linear-gradient(135deg,#0e1524,#080c18);padding:12px 16px 8px;border-bottom:1px solid rgba(200,168,75,0.12);}
+.frame-top-dots{font-size:10px;color:#c8a84b;opacity:.5;letter-spacing:4px;margin-bottom:4px;}
+.frame-top h2{font-family:'Noto Serif JP',serif;font-size:14px;color:#e8c97a;letter-spacing:1.5px;}
+.screen{padding:12px;background:#080c18;}
+.caption{background:linear-gradient(135deg,#0e1524,#131d32);padding:14px 16px;text-align:center;border-top:1px solid rgba(200,168,75,0.15);}
+.cap-main{font-size:13px;font-weight:700;color:#e8c97a;letter-spacing:.5px;margin-bottom:3px;}
+.cap-sub{font-size:10px;color:#9a9080;}
+/* MINI UI ELEMENTS */
+.card{background:#0e1524;border:1px solid rgba(200,168,75,0.18);border-radius:10px;padding:10px;margin-bottom:8px;}
+.card-gray{background:#0e1524;border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:10px;margin-bottom:8px;}
+.pull-big{text-align:center;padding:14px 10px;}
+.pull-n{font-size:48px;font-weight:700;color:#e8c97a;line-height:1;}
+.pull-l{font-size:9px;color:#5a5248;letter-spacing:2px;margin-bottom:4px;}
+.pull-u{font-size:11px;color:#9a9080;margin-top:2px;}
+.tg{display:flex;gap:2px;background:rgba(0,0,0,.3);border-radius:8px;padding:3px;margin-bottom:8px;}
+.tb{flex:1;padding:5px;border-radius:6px;font-size:10px;text-align:center;color:#5a5248;}
+.tb.act{background:#131d32;color:#e8c97a;border:1px solid rgba(200,168,75,.18);}
+.qr{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;}
+.qb{padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.07);background:#131d32;font-size:10px;color:#9a9080;}
+.row{display:flex;align-items:center;gap:6px;}
+.lbl{font-size:9px;color:#5a5248;letter-spacing:1px;margin-bottom:3px;}
+.val-b{font-size:18px;font-weight:700;color:#6d9de8;}
+.val-p{font-size:18px;font-weight:700;color:#b07ef0;}
+.gcname{flex:1;font-size:9px;color:#5a5248;}
+/* Calendar */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:6px;}
+.cdh{text-align:center;font-size:8px;color:#5a5248;padding:2px 0;}
+.cell{border-radius:5px;padding:2px;min-height:36px;display:flex;flex-direction:column;align-items:center;background:#0e1524;border:1px solid transparent;}
+.cell.today{border-color:#7a6530;}
+.cell.has{border-color:rgba(200,168,75,.15);}
+.cd{font-size:9px;color:#9a9080;}
+.badge{font-size:7px;padding:1px 2px;border-radius:2px;font-weight:700;}
+.badge.b{color:#6d9de8;background:rgba(109,157,232,.12);}
+.badge.p{color:#b07ef0;background:rgba(176,126,240,.12);}
+/* EV bars */
+.ev-row{display:flex;align-items:center;gap:5px;padding:5px 8px;border-bottom:1px solid rgba(255,255,255,.05);}
+.ev-lbl{font-size:9px;color:#9a9080;width:60px;}
+.ev-bar{flex:1;height:8px;background:rgba(0,0,0,.3);border-radius:4px;overflow:hidden;}
+.ev-fill{height:100%;border-radius:4px;}
+.ev-pct{font-size:9px;font-weight:700;width:32px;text-align:right;}
+/* Reverse calc */
+.rc-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.rc-item{background:#131d32;border-radius:8px;padding:8px;text-align:center;}
+.rc-lbl{font-size:8px;color:#5a5248;margin-bottom:3px;}
+.rc-val{font-size:15px;font-weight:700;color:#e8c97a;}
+.rc-sub{font-size:8px;color:#9a9080;margin:2px 0 5px;}
+.rc-btn{background:rgba(200,168,75,.1);border:1px solid rgba(122,101,48,.5);border-radius:5px;padding:3px;font-size:8px;color:#c8a84b;}
+/* Calc */
+.cdisp{background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:10px;margin-bottom:7px;text-align:right;}
+.cres{font-size:24px;font-weight:700;color:#4ade80;}
+.ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;}
+.ck{height:38px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;}
+.ckn{background:#131d32;border:1px solid rgba(255,255,255,.07);}
+.cko{background:rgba(200,168,75,.14);border:1px solid rgba(122,101,48,1);color:#e8c97a;}
+.ckeq{background:#7a6530;color:#080c18;font-weight:700;}
+/* Tgt bar */
+.tgt{background:#0e1524;border:1px solid rgba(200,168,75,.3);border-radius:8px;padding:8px;margin-bottom:8px;}
+.tgt-bar{height:5px;background:rgba(0,0,0,.4);border-radius:3px;overflow:hidden;margin:5px 0;}
+.tgt-fill{height:100%;border-radius:3px;background:#c8a84b;}
+</style>
+</head>
+<body>
+<h1>✦ スクリーンショットプレビュー ✦</h1>
+<div class="grid">
+
+<!-- SS1: 記録タブ -->
+<div class="frame">
+  <div class="frame-top"><div class="frame-top-dots">✦ ✦ ✦</div><h2>原神 ガチャ禁トラッカー</h2></div>
+  <div class="screen">
+    <div class="card" style="text-align:center;">
+      <div class="pull-l">祈願可能回数</div>
+      <div class="pull-n">282</div>
+      <div class="pull-u">回</div>
+      <div style="display:flex;justify-content:center;gap:18px;margin-top:8px;padding-top:7px;border-top:1px solid rgba(255,255,255,.05);">
+        <div style="text-align:center;"><div style="font-size:13px;font-weight:700;color:#6d9de8;">237</div><div style="font-size:8px;color:#5a5248;">原石から</div></div>
+        <div style="text-align:center;"><div style="font-size:13px;font-weight:700;color:#b07ef0;">45</div><div style="font-size:8px;color:#5a5248;">運命から</div></div>
+      </div>
+    </div>
+    <div class="tg"><div class="tb act">合算</div><div class="tb">原石のみ</div><div class="tb">運命のみ</div></div>
+    <div class="card-gray">
+      <div class="row"><span>💎</span><span class="gcname">原石</span><span class="val-b">37,920</span></div>
+      <div class="qr"><div class="qb">+1</div><div class="qb">+10</div><div class="qb">+50</div><div class="qb">+160</div></div>
+    </div>
+    <div class="card-gray">
+      <div class="row"><span>✨</span><span class="gcname">紡がれた運命</span><span class="val-p">45</span></div>
+      <div class="qr"><div class="qb">+1</div><div class="qb">+3</div><div class="qb">+5</div><div class="qb">+10</div></div>
+    </div>
+  </div>
+  <div class="caption">
+    <div class="cap-main">原石・運命をワンタップで記録</div>
+    <div class="cap-sub">プリセット・カレンダー連携対応</div>
+  </div>
+</div>
+
+<!-- SS2: カレンダータブ -->
+<div class="frame">
+  <div class="frame-top"><div class="frame-top-dots">✦ ✦ ✦</div><h2>原神 ガチャ禁トラッカー</h2></div>
+  <div class="screen">
+    <div style="display:flex;gap:6px;margin-bottom:0;">
+      <div style="flex:1;background:#0e1524;border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:8px;">
+        <div class="lbl">累計記録</div>
+        <div style="font-size:11px;color:#6d9de8;font-weight:700;">💎 45,200</div>
+        <div style="font-size:11px;color:#b07ef0;font-weight:700;">✨ 62</div>
+      </div>
+      <div style="flex:1;background:#0e1524;border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:8px;text-align:right;">
+        <div class="lbl" style="text-align:right;">2025年6月</div>
+        <div style="font-size:11px;color:#6d9de8;font-weight:700;">💎 8,650</div>
+        <div style="font-size:11px;color:#b07ef0;font-weight:700;">✨ 12</div>
+      </div>
+    </div>
+    <div class="tgt">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+        <span style="font-size:9px;color:#c8a84b;letter-spacing:1.5px;">目標まで</span>
+        <span style="flex:1;"></span>
+        <span style="font-size:8px;color:#9a9080;">あと 34,800 個</span>
+      </div>
+      <div class="tgt-bar"><div class="tgt-fill" style="width:56%;"></div></div>
+      <div style="font-size:8px;color:#5a5248;text-align:center;">45,200 / 80,000 原石</div>
+    </div>
+    <div class="cal-grid">
+      <div class="cdh">日</div><div class="cdh">月</div><div class="cdh">火</div><div class="cdh">水</div><div class="cdh">木</div><div class="cdh">金</div><div class="cdh">土</div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell has"><div class="cd">3</div><div class="badge b">800</div></div>
+      <div class="cell"><div class="cd">4</div></div>
+      <div class="cell has"><div class="cd">5</div><div class="badge b">160</div></div>
+      <div class="cell has"><div class="cd">6</div><div class="badge p">×3</div></div>
+      <div class="cell"><div class="cd">7</div></div>
+      <div class="cell has"><div class="cd">8</div><div class="badge b">1600</div></div>
+      <div class="cell"><div class="cd">9</div></div>
+      <div class="cell today"><div class="cd" style="color:#e8c97a;">10</div></div>
+    </div>
+  </div>
+  <div class="caption">
+    <div class="cap-main">毎日の収支をカレンダーで管理</div>
+    <div class="cap-sub">目標バーで進捗を一目確認</div>
+  </div>
+</div>
+
+<!-- SS3: 期待値タブ（逆算） -->
+<div class="frame">
+  <div class="frame-top"><div class="frame-top-dots">✦ ✦ ✦</div><h2>原神 ガチャ禁トラッカー</h2></div>
+  <div class="screen">
+    <div style="background:#0e1524;border:1px solid rgba(109,157,232,.2);border-radius:10px;overflow:hidden;margin-bottom:8px;">
+      <div style="background:rgba(109,157,232,.07);padding:6px;text-align:center;font-size:9px;color:#6d9de8;letter-spacing:1px;border-bottom:1px solid rgba(109,157,232,.15);">逆算</div>
+      <div style="font-size:11px;color:#e8c97a;text-align:center;padding:6px;border-bottom:1px solid rgba(255,255,255,.05);font-family:'Noto Serif JP',serif;">完凸 C6（7体）</div>
+      <div class="rc-grid" style="padding:8px;">
+        <div class="rc-item">
+          <div class="rc-lbl">📊 期待値</div>
+          <div class="rc-val">634<span style="font-size:10px;">回</span></div>
+          <div class="rc-sub">101,440 原石</div>
+          <div class="rc-btn">キャラ目標に設定</div>
+        </div>
+        <div class="rc-item">
+          <div class="rc-lbl">📌 最大天井</div>
+          <div class="rc-val">1,170<span style="font-size:10px;">回</span></div>
+          <div class="rc-sub">187,200 原石</div>
+          <div class="rc-btn">キャラ目標に設定</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:3px;margin-bottom:8px;">
+      <div style="padding:4px 7px;border-radius:6px;border:1px solid rgba(255,255,255,.05);font-size:9px;color:#9a9080;">無凸 C0</div>
+      <div style="padding:4px 7px;border-radius:6px;border:1px solid rgba(255,255,255,.05);font-size:9px;color:#9a9080;">1凸 C1</div>
+      <div style="padding:4px 7px;border-radius:6px;border:1px solid rgba(255,255,255,.05);font-size:9px;color:#9a9080;">2凸 C2</div>
+      <div style="padding:4px 7px;border-radius:6px;border:1px solid rgba(255,255,255,.05);font-size:9px;color:#9a9080;">3凸 C3</div>
+      <div style="padding:4px 7px;border-radius:6px;border:1px solid rgba(255,255,255,.05);font-size:9px;color:#9a9080;">4凸 C4</div>
+      <div style="padding:4px 7px;border-radius:6px;border:1px solid rgba(255,255,255,.05);font-size:9px;color:#9a9080;">5凸 C5</div>
+      <div style="padding:4px 7px;border-radius:6px;border:1px solid rgba(122,101,48,.5);background:rgba(200,168,75,.1);font-size:9px;color:#e8c97a;">完凸 C6 ✓</div>
+    </div>
+    <div style="background:#0e1524;border:1px solid rgba(200,168,75,.15);border-radius:9px;padding:9px;text-align:center;">
+      <div style="font-size:9px;color:#5a5248;margin-bottom:5px;">現在の設定</div>
+      <div style="display:flex;justify-content:center;gap:14px;font-size:9px;color:#9a9080;">
+        <span>天井カウント: <strong style="color:#e8c97a;">23</strong></span>
+        <span>すり抜け: <strong style="color:#e8c97a;">なし</strong></span>
+        <span>明光値: <strong style="color:#e8c97a;">0</strong></span>
+      </div>
+    </div>
+  </div>
+  <div class="caption">
+    <div class="cap-main">目標達成に必要な原石数を逆算</div>
+    <div class="cap-sub">期待値・最大天井の両方を表示</div>
+  </div>
+</div>
+
+<!-- SS4: 期待値タブ（確率） -->
+<div class="frame">
+  <div class="frame-top"><div class="frame-top-dots">✦ ✦ ✦</div><h2>原神 ガチャ禁トラッカー</h2></div>
+  <div class="screen">
+    <div style="background:#0e1524;border:1px solid rgba(200,168,75,.18);border-radius:10px;overflow:hidden;margin-bottom:8px;">
+      <div style="background:rgba(200,168,75,.08);padding:7px;text-align:center;font-size:9px;color:#c8a84b;letter-spacing:1px;border-bottom:1px solid rgba(200,168,75,.15);">282回の達成確率</div>
+      <div class="ev-row"><div class="ev-lbl">無凸 C0</div><div class="ev-bar"><div class="ev-fill" style="width:100%;background:#4ade80;"></div></div><div class="ev-pct" style="color:#4ade80;">100%</div></div>
+      <div class="ev-row"><div class="ev-lbl">1凸 C1</div><div class="ev-bar"><div class="ev-fill" style="width:99%;background:#4ade80;"></div></div><div class="ev-pct" style="color:#4ade80;">99.2%</div></div>
+      <div class="ev-row"><div class="ev-lbl">2凸 C2</div><div class="ev-bar"><div class="ev-fill" style="width:89%;background:#4ade80;"></div></div><div class="ev-pct" style="color:#4ade80;">89.1%</div></div>
+      <div class="ev-row" style="background:rgba(200,168,75,.05);"><div class="ev-lbl">3凸 C3</div><div class="ev-bar"><div class="ev-fill" style="width:63%;background:#fbbf24;"></div></div><div class="ev-pct" style="color:#fbbf24;">63.4%</div></div>
+      <div class="ev-row"><div class="ev-lbl">4凸 C4</div><div class="ev-bar"><div class="ev-fill" style="width:31%;background:#f87171;"></div></div><div class="ev-pct" style="color:#f87171;">31.2%</div></div>
+      <div class="ev-row"><div class="ev-lbl">5凸 C5</div><div class="ev-bar"><div class="ev-fill" style="width:10%;background:#f87171;"></div></div><div class="ev-pct" style="color:#f87171;">10.1%</div></div>
+      <div class="ev-row" style="border-bottom:none;"><div class="ev-lbl">完凸 C6</div><div class="ev-bar"><div class="ev-fill" style="width:2%;background:#f87171;"></div></div><div class="ev-pct" style="color:#f87171;">2.3%</div></div>
+    </div>
+    <div style="background:#0e1524;border:1px solid rgba(255,255,255,.07);border-radius:9px;padding:8px;text-align:center;">
+      <div style="font-size:11px;color:#e8c97a;margin-bottom:3px;font-family:'Noto Serif JP',serif;">トラッカー引用: 282回</div>
+      <div style="font-size:9px;color:#5a5248;">天井カウント23連込み</div>
+    </div>
+  </div>
+  <div class="caption">
+    <div class="cap-main">達成確率をリアルタイム計算</div>
+    <div class="cap-sub">凸・精錬ごとの確率を一覧表示</div>
+  </div>
+</div>
+
+<!-- SS5: 電卓タブ -->
+<div class="frame">
+  <div class="frame-top"><div class="frame-top-dots">✦ ✦ ✦</div><h2>原神 ガチャ禁トラッカー</h2></div>
+  <div class="screen">
+    <div class="card">
+      <div class="lbl" style="margin-bottom:6px;">前回カレンダー記録 (6月9日)</div>
+      <div style="display:flex;gap:4px;margin-bottom:5px;">
+        <div style="flex:1;background:#131d32;border-radius:6px;padding:5px;text-align:center;"><div style="font-size:8px;color:#5a5248;">💎 原石</div><div style="font-size:12px;font-weight:700;color:#6d9de8;">1,600</div></div>
+        <div style="flex:1;background:#131d32;border-radius:6px;padding:5px;text-align:center;"><div style="font-size:8px;color:#5a5248;">✨ 運命</div><div style="font-size:12px;font-weight:700;color:#b07ef0;">3</div></div>
+        <div style="flex:1;background:#131d32;border-radius:6px;padding:5px;text-align:center;"><div style="font-size:8px;color:#5a5248;">🎯 換算</div><div style="font-size:12px;font-weight:700;color:#e8c97a;">13</div></div>
+      </div>
+      <div style="display:flex;gap:4px;">
+        <div style="flex:1;padding:4px;border-radius:6px;border:1px solid rgba(122,101,48,.5);background:rgba(200,168,75,.08);text-align:center;font-size:9px;color:#e8c97a;">原石 (1,600)</div>
+        <div style="flex:1;padding:4px;border-radius:6px;border:1px solid rgba(122,101,48,.5);background:rgba(200,168,75,.08);text-align:center;font-size:9px;color:#e8c97a;">運命 (3)</div>
+      </div>
+    </div>
+    <div class="cdisp">
+      <div style="font-size:11px;color:#9a9080;text-align:right;margin-bottom:3px;">1600 + 37920</div>
+      <div class="cres">39,520</div>
+    </div>
+    <div class="ckeys">
+      <div class="ck" style="background:rgba(241,87,87,.14);border:1px solid rgba(248,113,113,.28);color:#f87171;">AC</div>
+      <div class="ck cko">±</div><div class="ck cko">÷</div><div class="ck cko">×</div>
+      <div class="ck ckn">7</div><div class="ck ckn">8</div><div class="ck ckn">9</div><div class="ck cko">－</div>
+      <div class="ck ckn">4</div><div class="ck ckn">5</div><div class="ck ckn">6</div><div class="ck cko">＋</div>
+      <div class="ck ckn">1</div><div class="ck ckn">2</div><div class="ck ckn">3</div><div class="ck ckeq">＝</div>
+    </div>
+  </div>
+  <div class="caption">
+    <div class="cap-main">専用電卓で計算 → カレンダーへ</div>
+    <div class="cap-sub">記録値を呼び出して計算式に組み込める</div>
+  </div>
+</div>
+
+</div>
+
+<p style="text-align:center;margin-top:24px;font-size:11px;color:#5a5248;">
+  このプレビューをブラウザのスクリーンショット機能で撮影してストア素材として使用できます
+</p>
+</body>
+</html>

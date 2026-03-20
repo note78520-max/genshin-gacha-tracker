@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "原神ガチャ禁トラッカー",
+    "slug": "genshin-gacha-tracker",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#080c18",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#080c18"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.yourname.genshingachatracker",
+      "buildNumber": "1"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#080c18"
+      },
+      "package": "com.yourname.genshingachatracker",
+      "versionCode": 1,
+      "permissions": []
+    },
+    "plugins": [
+      "expo-asset",
+      "expo-font"
+    ],
+    "extra": {
+      "claudeApiKey": "ANTHROPIC_API_KEY_HERE",
+      "eas": {
+        "projectId": "31a85896-9c9d-44d5-8e4c-e5e09bfd5792"
+      }
+    },
+    "owner": "siimamikan"
+  }
+}
